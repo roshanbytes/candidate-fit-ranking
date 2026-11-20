@@ -31,3 +31,31 @@ def rank_candidates(
     ranked = ranked[["id", "job_title", "fit"]]
     ranked.index = pd.RangeIndex(1, len(ranked) + 1, name="rank")
     return ranked
+
+
+def case_ranks(
+    candidates: pd.DataFrame, fit: dict[str, np.ndarray], case_ids: list[int]
+) -> pd.DataFrame:
+    """Return the rank and score of selected candidates for each keyword.
+
+    Parameters
+    ----------
+    candidates : pandas.DataFrame
+        One row per candidate, numbered 0 to n - 1, as returned by `load_candidates`.
+    fit : dict of {str : numpy.ndarray}
+        For each keyword, one score per candidate, in the same order as `candidates`.
+    case_ids : list of int
+        Ids of the candidates to look up.
+
+    Returns
+    -------
+    pandas.DataFrame
+        One row per case, labeled by id and job title, with each keyword's `rank`
+        among all candidates and `fit` side by side.
+    """
+    tables = {}
+    for keyword, scores in fit.items():
+        ranked = rank_candidates(candidates, scores, top_n=len(candidates))
+        by_id = ranked.reset_index().set_index(["id", "job_title"])
+        tables[keyword] = by_id.loc[case_ids, ["rank", "fit"]]
+    return pd.concat(tables, axis=1)
