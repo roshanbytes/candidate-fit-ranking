@@ -16,3 +16,5 @@ STAR_RANK = 7  # the starred candidate's rank
 # Rocchio weights from Manning et al. (2008), section 9.1.1
 ROCCHIO_ALPHA = 1.0  # weight of the keyword
 ROCCHIO_BETA = 0.75  # weight of the starred candidates
+
+RANKNET_LEARNING_RATE = 0.001  # gradient step size, checked in 05_ranknet.ipynb
