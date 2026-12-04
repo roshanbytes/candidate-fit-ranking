@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import pandas as pd
 
 from candidate_fit_ranking.config import RAW_DATA_PATH
@@ -5,7 +7,7 @@ from candidate_fit_ranking.config import RAW_DATA_PATH
 EXPECTED_COLUMNS = ["id", "job_title", "location", "connection", "fit"]
 
 
-def load_raw_data(path=RAW_DATA_PATH):
+def load_raw_data(path: str | Path = RAW_DATA_PATH) -> pd.DataFrame:
     """Load the raw candidate CSV and check its columns.
 
     Parameters
