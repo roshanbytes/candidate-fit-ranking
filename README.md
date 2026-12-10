@@ -18,9 +18,9 @@ The data was provided by Apziva and is not included in this repository. Personal
 - `job_title`: job title
 - `location`: geographic location
 - `connection`: number of connections, with anything over 500 recorded as "500+"
-- `fit`: how well the candidate fits the role, as a probability from 0 to 1 (the target to predict)
+- `fit`: how well the candidate fits the role, as a probability from 0 to 1 (the target to predict), empty in this dataset
 
-# Notebooks
+## Notebooks
 
 1. `01_eda.ipynb` explores the data and sets what the rankers use: the 52 profiles left after removing repeated rows and a job advertisement, their job titles only, and each keyword as given.
 2. `02_tfidf.ipynb` ranks the candidates for each keyword with TF-IDF, which matches the words in each title with the words in the keyword.
